@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Baseline load (first 100 rows),inserted=100 updated=0,synthetic_baseline.csv: SUCCESS selected=100 inserted=100 updated=0 unchanged=0 total=100 watermark=2026-01-05T11:00:00Z,Pass,output/run_log.txt
+T02,Incremental load (full file),selected=61 inserted=60 updated=0 unchanged=1 total=160,practice-data.csv: SUCCESS selected=61 inserted=60 updated=0 unchanged=1 total=160 watermark=2026-01-07T23:00:00Z,Pass,output/run_log.txt
+T03,Rerun same file,inserted=0 updated=0 unchanged=1 total=160,practice-data.csv: SUCCESS selected=1 inserted=0 updated=0 unchanged=1 total=160 watermark=2026-01-07T23:00:00Z,Pass,output/run_log.txt
+T04,Upsert one old and one new order,inserted=1 updated=1 unchanged=0 total=161,synthetic_changes.csv: SUCCESS selected=2 inserted=1 updated=1 unchanged=0 total=161 watermark=2026-01-08T10:00:00Z,Pass,output/run_log.txt
+T05,Empty input,REJECTED,synthetic_empty.csv: REJECTED No columns to parse from file,Pass,output/run_log.txt
+T06,Constraint violation: negative amount,REJECTED invalid or negative amount,synthetic_negative.csv: REJECTED invalid or negative amount,Pass,output/run_log.txt

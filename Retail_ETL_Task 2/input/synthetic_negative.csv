@@ -1,0 +1,3 @@
+event_id,order_id,updated_at,region,amount,status
+EVENT-0161,ORDER-0001,2026-01-08T09:00:00Z,North,-5,closed
+EVENT-0162,ORDER-0161,2026-01-08T10:00:00Z,East,250,open
